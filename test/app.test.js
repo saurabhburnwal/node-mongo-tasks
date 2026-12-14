@@ -109,6 +109,21 @@ describe('Task Board API', () => {
     assert.deepEqual(await afterDel.json(), []);
   });
 
+  it('counts total, done and pending tasks on GET /api/stats', async () => {
+    const server = await startTestServer(memoryStore());
+    const json = { 'Content-Type': 'application/json' };
+    try {
+      for (const title of ['one', 'two']) {
+        await fetch(`${server.baseUrl}/api/tasks`, { method: 'POST', headers: json, body: JSON.stringify({ title }) });
+      }
+      await fetch(`${server.baseUrl}/api/tasks/1`, { method: 'PATCH' });
+      const res = await fetch(`${server.baseUrl}/api/stats`);
+      assert.deepEqual(await res.json(), { total: 2, done: 1, pending: 1 });
+    } finally {
+      await server.close();
+    }
+  });
+
   it('returns 404 when toggling or deleting missing/bad task id', async () => {
     const patchRes = await fetch(`${baseUrl}/api/tasks/nonexistent-id`, { method: 'PATCH' });
     assert.equal(patchRes.status, 404);
