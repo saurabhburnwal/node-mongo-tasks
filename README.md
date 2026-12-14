@@ -8,6 +8,7 @@ Minimal Node.js 22, Express 5, and MongoDB task manager built for a DevOps workf
 - `GET /health` — Application and MongoDB health status (`200` / `503`)
 - `GET /api/info` — App name, version, and container/host name
 - `GET /api/tasks` — List tasks
+- `GET /api/stats` — Total, done and pending task counts
 - `POST /api/tasks` — Create task (`{"title": "..."}`)
 - `PATCH /api/tasks/:id` — Toggle task completion
 - `DELETE /api/tasks/:id` — Delete task
@@ -32,7 +33,7 @@ npm run build
 
 ```bash
 cp .env.example .env
-# Edit .env with your MongoDB credentials and Docker Hub username
+# Edit .env with your MongoDB credentials
 docker compose up --build
 ```
 

@@ -41,6 +41,7 @@
       cursor: pointer;
     }
     button:hover { background: #1d4ed8; }
+    #stats { margin: 0 0 1rem; font-weight: 600; }
     #error { margin: 0 0 0.75rem; color: #b91c1c; font-size: 0.9rem; }
     ul { list-style: none; padding: 0; margin: 0; }
     li {
@@ -68,6 +69,7 @@
   <main>
     <h1>Task Board</h1>
     <p id="app-info"></p>
+    <p id="stats"></p>
     <form id="task-form">
       <input id="task-input" type="text" placeholder="New task..." required maxlength="200">
       <button type="submit">Add</button>
@@ -129,6 +131,8 @@
       try {
         const tasks = await request('/api/tasks');
         renderTasks(tasks);
+        const s = await request('/api/stats');
+        document.getElementById('stats').textContent = `Total: ${s.total} | Done: ${s.done} | Pending: ${s.pending}`;
       } catch (err) {
         showError(err.message);
       }

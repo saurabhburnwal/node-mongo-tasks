@@ -35,6 +35,13 @@ function createApp(store) {
     res.json(tasks);
   });
 
+  // Summary of the board: total, done and pending tasks
+  app.get('/api/stats', async (_req, res) => {
+    const tasks = await store.listTasks();
+    const done = tasks.filter((task) => task.done).length;
+    res.json({ total: tasks.length, done, pending: tasks.length - done });
+  });
+
   app.post('/api/tasks', async (req, res) => {
     const title = typeof req.body?.title === 'string' ? req.body.title.trim() : '';
     if (!title) {
